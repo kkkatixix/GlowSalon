@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | GlowSalon</title>
+    <link rel="stylesheet" href="/glowsalon/public/assets/css/style.css">
+</head>
+<body class="light">
+<header>
+    <div class="container header-inner">
+        <a href="/glowsalon/public/?page=home" class="logo">GlowSalon</a>
+
+        <nav>
+            <a href="/glowsalon/public/?page=home" class="{% if current_page == 'home' %}active{% endif %}">Главная</a>
+            <a href="/glowsalon/public/?page=about">О салоне</a>
+            <a href="/glowsalon/public/?page=services">Услуги</a>
+            <a href="/glowsalon/public/?page=gallery">Галерея</a>
+            <a href="/glowsalon/public/?page=contacts">Контакты</a>
+            <a href="/glowsalon/public/?page=feedback">Обратная связь</a>
+        </nav>
+
+        <div class="header-actions">
+            {% if user %}
+                <a href="/glowsalon/public/?page=profile">{{ user.name }}</a>
+                <form method="post" action="/glowsalon/public/?page=logout" class="inline-form">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+                    <button type="submit" class="link-button">Выйти</button>
+                </form>
+            {% else %}
+                <a href="/glowsalon/public/?page=login">Войти</a>
+                <a href="/glowsalon/public/?page=register">Регистрация</a>
+            {% endif %}
+            <button id="theme-toggle" type="button">Тема</button>
+        </div>
+    </div>
+</header>
+
+<main>
+    {% if databaseError is defined %}
+        <div class="container error-list">{{ databaseError }}</div>
+    {% endif %}
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <div class="container">
+        <p>© 2026 GlowSalon. Салон красоты и заботы о себе.</p>
+    </div>
+</footer>
+
+<script src="/glowsalon/public/assets/js/main.js"></script>
+</body>
+</html>

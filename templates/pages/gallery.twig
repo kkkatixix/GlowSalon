@@ -1,0 +1,79 @@
+﻿{% extends "layout.twig" %}
+
+
+{% block content %}
+
+<section class="page">
+    <div class="container">
+        <h1>Галерея работ</h1>
+        <p>Примеры работ наших мастеров.</p>
+
+
+{% if errors %}
+<div class="form-errors">
+{% for error in errors %}
+<p>{{ error }}</p>
+{% endfor %}
+</div>
+{% endif %}
+
+{% if success %}
+<div class="form-success">
+<p>{{ success }}</p>
+</div>
+{% endif %}
+
+{% if is_admin %}
+<div class="profile-card">
+<h2>Добавить фотографию</h2>
+
+<form method="post"
+                      action="/glowsalon/public/?page=upload"
+                      enctype="multipart/form-data">
+
+<input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+<input type="text"
+                           name="title"
+                           placeholder="Название работы"
+                           maxlength="150"
+                           required>
+
+<input type="file"
+                           name="image"
+                           accept="image/jpeg,image/png,image/webp"
+                           required>
+
+<button class="btn" type="submit">Загрузить</button>
+</form>
+
+<p>Допустимые форматы: JPG, PNG, WebP. Максимальный размер — 5 МБ.</p>
+</div>
+{% endif %}
+
+<div class="gallery-grid">
+{% for item in gallery %}
+<article class="gallery-item">
+<img src="/glowsalon/public/{{ item.image }}"
+                         alt="{{ item.title|default('Работа мастера') }}">
+<p>{{ item.title|default('Работа мастера') }}</p>
+</article>
+{% else %}
+<p>Фотографии скоро появятся. Следите за обновлениями!</p>
+{% endfor %}
+</div>
+
+{% if total_gallery_pages > 1 %}
+<div class="pagination">
+{% for number in 1..total_gallery_pages %}
+<a class="{% if number == current_gallery_page %}active{% endif %}"
+                       href="/glowsalon/public/?page=gallery&p={{ number }}">
+{{ number }}
+</a>
+{% endfor %}
+</div>
+{% endif %}
+</div>
+
+</section>
+{% endblock %}

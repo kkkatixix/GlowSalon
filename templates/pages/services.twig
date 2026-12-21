@@ -1,0 +1,23 @@
+{% extends "layout.twig" %}
+{% block content %}
+<section class="page">
+<div class="container">
+    <h1>Наши услуги</h1>
+    <p>Выберите процедуру и запишитесь на удобное время.</p>
+
+    <div class="services-grid">
+    {% for service in services %}
+        <article class="service-card">
+            <h2>{{ service.title }}</h2>
+            <p>{{ service.description }}</p>
+            <p class="service-price">{{ service.price }} руб.</p>
+            <p>Продолжительность: {{ service.duration }} мин.</p>
+            <a class="btn" href="/glowsalon/public/?page=booking">Записаться</a>
+        </article>
+    {% else %}
+        <p>Список услуг пока пуст.</p>
+    {% endfor %}
+    </div>
+</div>
+</section>
+{% endblock %}

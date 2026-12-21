@@ -1,0 +1,9 @@
+/vendor/
+/.env
+/public/uploads/*
+!/public/uploads/.gitkeep
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db

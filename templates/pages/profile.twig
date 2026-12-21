@@ -1,0 +1,44 @@
+﻿{% extends "layout.twig" %}
+{% block content %}
+<section class="page">
+    <div class="container">
+        <h1>Личный кабинет</h1>
+
+        <div class="profile-card">
+            <h2>Здравствуйте, {{ user.name }}!</h2>
+            <p>Электронная почта: {{ user.email }}</p>
+            <p>Статус аккаунта: {{ user.role == 'admin' ? 'Администратор' : 'Клиент' }}</p>
+            <a class="btn" href="/glowsalon/public/?page=booking">Записаться на услугу</a>
+        </div>
+
+        <h2>Мои записи</h2>
+
+        {% if appointments %}
+            <div class="table-wrap">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Услуга</th>
+                            <th>Дата</th>
+                            <th>Время</th>
+                            <th>Статус</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for appointment in appointments %}
+                            <tr>
+                                <td>{{ appointment.service_title }}</td>
+                                <td>{{ appointment.appointment_date }}</td>
+                                <td>{{ appointment.appointment_time }}</td>
+                                <td>{{ appointment.status }}</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <p>У вас пока нет записей.</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

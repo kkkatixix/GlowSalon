@@ -1,0 +1,57 @@
+﻿{% extends "layout.twig" %}
+{% block content %}
+<section class="page">
+    <div class="container form-container">
+        <h1>Запись на услугу</h1>
+        <p>Оставьте заявку, и мы свяжемся с вами для подтверждения.</p>
+
+        {% if success %}
+            <div class="success-message">{{ success }}</div>
+        {% endif %}
+
+        {% if errors %}
+            <div class="error-list">
+                <ul>{% for error in errors %}<li>{{ error }}</li>{% endfor %}</ul>
+            </div>
+        {% endif %}
+
+        <form method="post" class="feedback-form">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+            <div class="form-group">
+                <label for="service_id">Услуга</label>
+                <select id="service_id" name="service_id" required>
+                    <option value="">Выберите услугу</option>
+                    {% for service in services %}
+                        <option value="{{ service.id }}" {% if old.service_id|default(0) == service.id %}selected{% endif %}>
+                            {{ service.title }} — {{ service.price }} руб.
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="client_name">Ваше имя</label>
+                <input id="client_name" name="client_name" maxlength="100" value="{{ old.client_name|default(user.name|default('')) }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="client_phone">Телефон</label>
+                <input id="client_phone" name="client_phone" type="tel" maxlength="30" value="{{ old.client_phone|default('') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_date">Дата</label>
+                <input id="appointment_date" name="appointment_date" type="date" min="{{ 'now'|date('Y-m-d') }}" value="{{ old.appointment_date|default('') }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_time">Время</label>
+                <input id="appointment_time" name="appointment_time" type="time" min="09:00" max="20:59" value="{{ old.appointment_time|default('') }}" required>
+            </div>
+
+            <button class="btn" type="submit">Отправить заявку</button>
+        </form>
+    </div>
+</section>
+{% endblock %}
